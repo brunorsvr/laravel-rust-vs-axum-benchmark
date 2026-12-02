@@ -10,7 +10,7 @@ both through the same k6 workload.
 | App | What it is |
 | --- | --- |
 | `chirp-laravel-rust` | The `laravel-rust` app from [Laravel's benchmark repo](https://github.com/laravel/laravel-framework-benchmarking-2026), unchanged, at commit `c506879`. |
-| `chirp-axum-sqlx`, `QUERY_MODE=same` | [`axum-sqlx/`](axum-sqlx/): the same API written by hand. Sends the same three SQL statements per page that Laravel Rust sends. |
+| `chirp-axum-sqlx`, `QUERY_MODE=same` | [`axum-sqlx/`](axum-sqlx/): the same API written directly on Axum + SQLx, with no framework. Sends the same three SQL statements per page that Laravel Rust sends. |
 | `chirp-axum-sqlx`, `QUERY_MODE=join` | Same app, with one JOIN instead of the separate authors query. |
 
 Kept equal on purpose:

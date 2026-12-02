@@ -2,7 +2,7 @@
 
 Measured 2026-12-02 on a desktop Linux machine, Docker on the host (no VM).
 
-**Short answer.** On one core, with the same SQL, the hand-written Axum + SQLx app serves about
+**Short answer.** On one core, with the same SQL, the plain Axum + SQLx app serves about
 45% more requests per second than Laravel Rust at saturation, and about 60% more with one JOIN.
 At the same 1,500 RPS, Laravel Rust uses about a third more CPU: 0.38 ms of CPU per request
 against 0.29 ms. Repetitions of the same variant agree within 3%, so the gaps are real.
@@ -108,13 +108,16 @@ window-to-window noise (41.7 to 45.3%), so treat them as equal at that load.
 8. **Files.** Each run's `score.json` and `summary.txt` are in `bench/results/<run>/`,
    including the three sizing probes (`probe-*`). The raw `samples.json.gz` files are not
    committed.
+9. **Code layout.** These runs used the single-file `axum-sqlx/src/main.rs` (commit `8f95250`).
+   The app was split into modules afterwards, with no logic change. The split version returns
+   the same status codes and bodies as Laravel Rust on the nine requests; its throughput was
+   not measured again.
 
 ## What the numbers show
 
 Laravel Rust's layer is not free. On one core, with the same SQL statements and the same JSON,
 it costs about 0.09 ms of CPU per request (0.38 vs 0.29 ms), which is about a third more CPU at
 the same load and 31% less throughput at saturation. It also uses 2 to 3 times the memory.
-Writing the page query as one JOIN, as most people would by hand, adds another 8 to 10% for
-Axum. Latency at a load both handle is close: p50 0.93 ms vs 0.63 ms, p99 2.4 ms vs 1.9 ms.
+Writing the page query as one JOIN, as most people would, adds another 8 to 10% for Axum. Latency at a load both handle is close: p50 0.93 ms vs 0.63 ms, p99 2.4 ms vs 1.9 ms.
 Laravel PHP was not part of this run, so this says nothing about the 18x. It says that plain
 Axum + SQLx serves 1.45 to 1.6 times the requests of Laravel Rust on one core of this machine.
