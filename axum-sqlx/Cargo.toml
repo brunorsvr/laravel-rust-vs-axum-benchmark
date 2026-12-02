@@ -1,0 +1,20 @@
+[package]
+name = "chirper-axum-sqlx"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# Same versions the Laravel Rust app locks in its Cargo.lock.
+[dependencies]
+axum = "=0.8.9"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net"] }
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "mysql", "time", "derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "=1.0.154"
+time = { version = "0.3", features = ["serde", "formatting", "macros"] }
+
+# Same release profile as the Laravel Rust and Rocket apps.
+[profile.release]
+lto = "thin"
+codegen-units = 1

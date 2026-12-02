@@ -1,0 +1,15 @@
+# Same build for both Rust apps: toolchain comes from each app's rust-toolchain.toml.
+FROM rust:1.99.1-bookworm AS build
+WORKDIR /app
+COPY . .
+ARG BUILD_ARGS=""
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    cargo build --release --locked $BUILD_ARGS
+ARG BIN
+RUN cp target/release/$BIN /app-bin
+
+FROM debian:bookworm-slim
+COPY --from=build /app-bin /usr/local/bin/app
+ENV PORT=8000
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/app"]
