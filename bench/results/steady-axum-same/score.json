@@ -1,0 +1,59 @@
+{
+ "run": "steady-axum-same",
+ "requests_ok": 67497,
+ "requests_failed": 0,
+ "dropped_total": 0,
+ "failed_checks_total": 0,
+ "best_window": {
+  "start_s": 0.0,
+  "rps": 1500.1,
+  "p50_ms": 0.620668,
+  "p95_ms": 1.1901,
+  "p99_ms": 2.337811,
+  "dropped": 0.0,
+  "failed_checks": 0,
+  "cpu_pct": 36.91777777777778
+ },
+ "cpu_peak_pct": 66.8,
+ "memory_peak_mib": 10.07,
+ "mysql_cpu_peak_pct": 37.25,
+ "k6_cpu_peak_pct": 122.6,
+ "windows": [
+  {
+   "start_s": 0.0,
+   "rps": 1500.1,
+   "failed": 0,
+   "dropped": 0.0,
+   "p50_ms": 0.620668,
+   "p99_ms": 2.337811,
+   "cpu_pct": 36.91777777777778
+  },
+  {
+   "start_s": 10.0,
+   "rps": 1500.0,
+   "failed": 0,
+   "dropped": 0.0,
+   "p50_ms": 0.626003,
+   "p99_ms": 1.8343729400000004,
+   "cpu_pct": 42.245
+  },
+  {
+   "start_s": 20.0,
+   "rps": 1500.0,
+   "failed": 0,
+   "dropped": 0.0,
+   "p50_ms": 0.6647965,
+   "p99_ms": 2.064937760000002,
+   "cpu_pct": 45.321000000000005
+  },
+  {
+   "start_s": 30.0,
+   "rps": 1500.0,
+   "failed": 0,
+   "dropped": 0.0,
+   "p50_ms": 0.61094,
+   "p99_ms": 1.6345276200000003,
+   "cpu_pct": 41.733000000000004
+  }
+ ]
+}

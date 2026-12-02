@@ -1,0 +1,41 @@
+{
+ "run": "probe-steady-laravel-1500",
+ "requests_ok": 44999,
+ "requests_failed": 0,
+ "dropped_total": 0,
+ "failed_checks_total": 0,
+ "best_window": {
+  "start_s": 0.0,
+  "rps": 1500.1,
+  "p50_ms": 0.915542,
+  "p95_ms": 1.603235,
+  "p99_ms": 5.395356,
+  "dropped": 0.0,
+  "failed_checks": 0,
+  "cpu_pct": 49.50666666666667
+ },
+ "cpu_peak_pct": 68.53,
+ "memory_peak_mib": 16.41,
+ "mysql_cpu_peak_pct": 29.28,
+ "k6_cpu_peak_pct": 129.61,
+ "windows": [
+  {
+   "start_s": 0.0,
+   "rps": 1500.1,
+   "failed": 0,
+   "dropped": 0.0,
+   "p50_ms": 0.915542,
+   "p99_ms": 5.395356,
+   "cpu_pct": 49.50666666666667
+  },
+  {
+   "start_s": 10.0,
+   "rps": 1500.0,
+   "failed": 0,
+   "dropped": 0.0,
+   "p50_ms": 0.920611,
+   "p99_ms": 2.2249760700000003,
+   "cpu_pct": 56.299
+  }
+ ]
+}

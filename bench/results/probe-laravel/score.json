@@ -1,0 +1,77 @@
+{
+ "run": "probe-laravel",
+ "requests_ok": 134194,
+ "requests_failed": 0,
+ "dropped_total": 360797.0,
+ "failed_checks_total": 0,
+ "best_window": {
+  "start_s": 50.0,
+  "rps": 2341.7,
+  "p50_ms": 697.019569,
+  "p95_ms": 721.5176621999999,
+  "p99_ms": 724.1328586,
+  "dropped": 123601.0,
+  "failed_checks": 0,
+  "cpu_pct": 92.904
+ },
+ "cpu_peak_pct": 93.16,
+ "memory_peak_mib": 160.1,
+ "mysql_cpu_peak_pct": 51.35,
+ "k6_cpu_peak_pct": 256.54,
+ "windows": [
+  {
+   "start_s": 0.0,
+   "rps": 1693.5,
+   "failed": 0,
+   "dropped": 421.0,
+   "p50_ms": 1.151205,
+   "p99_ms": 220.68021451999996,
+   "cpu_pct": 50.114999999999995
+  },
+  {
+   "start_s": 10.0,
+   "rps": 2272.3,
+   "failed": 0,
+   "dropped": 20118.0,
+   "p50_ms": 687.345201,
+   "p99_ms": 786.1237156999999,
+   "cpu_pct": 92.595
+  },
+  {
+   "start_s": 20.0,
+   "rps": 2314.6,
+   "failed": 0,
+   "dropped": 46451.0,
+   "p50_ms": 699.04079,
+   "p99_ms": 754.09804115,
+   "cpu_pct": 92.482
+  },
+  {
+   "start_s": 30.0,
+   "rps": 2329.6,
+   "failed": 0,
+   "dropped": 72134.0,
+   "p50_ms": 700.971247,
+   "p99_ms": 732.7751772,
+   "cpu_pct": 92.614
+  },
+  {
+   "start_s": 40.0,
+   "rps": 2319.3,
+   "failed": 0,
+   "dropped": 98072.0,
+   "p50_ms": 698.070678,
+   "p99_ms": 778.6452639600001,
+   "cpu_pct": 92.894
+  },
+  {
+   "start_s": 50.0,
+   "rps": 2341.7,
+   "failed": 0,
+   "dropped": 123601.0,
+   "p50_ms": 697.019569,
+   "p99_ms": 724.1328586,
+   "cpu_pct": 92.904
+  }
+ ]
+}
